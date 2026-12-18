@@ -7,23 +7,54 @@
 
 import UIKit
 
-class DayCompleteViewController: UIViewController {
+enum CompletionKind {
+    case dayDone
+    case levelUp(Level)
+}
 
+final class DayCompleteViewController: UIViewController {
+
+    // MARK: - Set by the detail screen before this one appears
+    var kind: CompletionKind = .dayDone
+    var dayNumber = 1
+    var earnedXP = 0
+    var totalXP = 0
+
+    // MARK: - Outlets
+    @IBOutlet private weak var titleLabel: UILabel!
+    @IBOutlet private weak var xpLabel: UILabel!
+    @IBOutlet private weak var stageLabel: UILabel!
+    @IBOutlet private weak var progressView: UIProgressView!
+
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
+        if let sheet = sheetPresentationController {
+            sheet.detents = [.medium()]
+            sheet.prefersGrabberVisible = true
+        }
+
+        switch kind {
+        case .dayDone:
+            titleLabel.text = "Day \(dayNumber) complete"
+        case .levelUp(let newLevel):
+            titleLabel.text = "You reached \(newLevel.title)!"
+        }
+
+        xpLabel.text = "+\(earnedXP) XP"
+        progressView.progress = Level.progress(forXP: totalXP)
+
+        let level = Level.level(forXP: totalXP)
+        if let next = level.next {
+            stageLabel.text = "\(level.title) → \(next.title)"
+        } else {
+            stageLabel.text = level.title
+        }
     }
-    
 
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    // MARK: - Actions
+    @IBAction private func continueTapped(_ sender: UIButton) {
+        dismiss(animated: true)
     }
-    */
-
 }

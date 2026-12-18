@@ -25,6 +25,7 @@ final class HabitDetailViewController: UIViewController {
     @IBOutlet private weak var statusLabel: UILabel!
     @IBOutlet private weak var readButton: UIButton!
     @IBOutlet private weak var primaryButton: UIButton!
+    @IBOutlet private weak var gridView: UICollectionView!
 
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -37,6 +38,8 @@ final class HabitDetailViewController: UIViewController {
         descriptionLabel.text = "Build a daily reading habit with \(book.title). Set aside ten minutes to read, reflect, and put what you learn into practice."
         coverImageView.kf.setImage(with: book.coverURL,
                                    placeholder: UIImage(systemName: "photo"))
+        gridView.dataSource = self
+        gridView.delegate = self
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -51,21 +54,46 @@ final class HabitDetailViewController: UIViewController {
         if let habit = habit {
             statusLabel.text = "\(habit.completedCount) of \(Habit.durationDays) days completed"
             readButton.setTitle("CONTINUE READING", for: .normal)
-            primaryButton.setTitle("CHECK IN TODAY", for: .normal)
+
+            let title: String
+            if habit.isFinished {
+                title = "COMPLETED"
+            } else if habit.canCheckIn() {
+                title = "CHECK IN TODAY"
+            } else {
+                title = "CHECKED IN TODAY"
+            }
+            primaryButton.setTitle(title, for: .normal)
+            primaryButton.isEnabled = !habit.isFinished && habit.canCheckIn()
+            primaryButton.alpha = primaryButton.isEnabled ? 1 : 0.5
         } else {
             statusLabel.text = "Not started"
             readButton.setTitle("READ", for: .normal)
             primaryButton.setTitle("START HABIT", for: .normal)
+            primaryButton.isEnabled = true
+            primaryButton.alpha = 1
         }
+        gridView.reloadData()
     }
 
     // MARK: - Actions
     @IBAction private func primaryTapped(_ sender: UIButton) {
-        if habit == nil {
+        guard var habit = habit else {
             performSegue(withIdentifier: "showSetup", sender: nil)
-        } else {
-            
+            return
         }
+
+        guard habit.canCheckIn() else { return }
+
+        let levelBefore = store.currentLevel
+        habit.checkIn()
+        store.save(habit)
+        self.habit = habit
+        updateUI()
+
+        let levelAfter = store.currentLevel
+        let kind: CompletionKind = levelAfter == levelBefore ? .dayDone : .levelUp(levelAfter)
+        performSegue(withIdentifier: "showDayComplete", sender: kind)
     }
 
     @IBAction private func readTapped(_ sender: UIButton) {
@@ -95,6 +123,14 @@ final class HabitDetailViewController: UIViewController {
             readerVC.onPageChange = { [weak self] page in
                 self?.saveReadingPage(page)
             }
+        case "showDayComplete":
+            guard let completeVC = segue.destination as? DayCompleteViewController,
+                  let kind = sender as? CompletionKind,
+                  let habit = habit else { return }
+            completeVC.kind = kind
+            completeVC.dayNumber = habit.completedCount
+            completeVC.earnedXP = habit.xpForLastCheckIn
+            completeVC.totalXP = store.totalXP
         default:
             break
         }
@@ -107,5 +143,38 @@ extension HabitDetailViewController: SetupHabitDelegate {
         store.save(habit)
         self.habit = habit
         updateUI()              
+    }
+}
+
+// MARK: - 30-day grid
+extension HabitDetailViewController: UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+
+    func collectionView(_ collectionView: UICollectionView,
+                        numberOfItemsInSection section: Int) -> Int {
+        Habit.durationDays
+    }
+
+    func collectionView(_ collectionView: UICollectionView,
+                        cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "DayCell",
+                                                            for: indexPath) as? DayCell else {
+            return UICollectionViewCell()
+        }
+        let day = indexPath.item + 1
+        cell.configure(day: day, state: habit?.state(forDay: day) ?? .upcoming)
+        return cell
+    }
+
+    func collectionView(_ collectionView: UICollectionView,
+                        layout collectionViewLayout: UICollectionViewLayout,
+                        sizeForItemAt indexPath: IndexPath) -> CGSize {
+        CGSize(width: 48, height: 48)
+    }
+
+    func collectionView(_ collectionView: UICollectionView,
+                        layout collectionViewLayout: UICollectionViewLayout,
+                        minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
+        let columns: CGFloat = 6
+        return (collectionView.bounds.width - columns * 48) / (columns - 1)
     }
 }
