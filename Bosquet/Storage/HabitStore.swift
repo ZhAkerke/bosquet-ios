@@ -42,4 +42,31 @@ final class HabitStore {
         guard let data = try? JSONEncoder().encode(habits) else { return }
         defaults.set(data, forKey: key)
     }
+    
+    // MARK: - Totals (used by the Day Complete popup and the Progress tab)
+    var totalXP: Int {
+        var xp = 0
+        for habit in habits {
+            xp += habit.xpEarned
+        }
+        return xp
+    }
+
+    var currentLevel: Level { Level.level(forXP: totalXP) }
+
+    var totalCheckIns: Int {
+        var count = 0
+        for habit in habits {
+            count += habit.completedCount
+        }
+        return count
+    }
+    
+    var bestStreak: Int {
+        var best = 0
+        for habit in habits {
+            best = max(best, habit.bestStreak)
+        }
+        return best
+    }
 }
