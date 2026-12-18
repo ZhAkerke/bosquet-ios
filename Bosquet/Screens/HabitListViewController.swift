@@ -11,7 +11,7 @@ final class HabitListViewController: UIViewController {
 
     var module: HabitModule = .adventure
 
-    private let service: BookServicing = MockBookService()
+    private let service: BookServicing = FallbackBookService()
     private var books: [Book] = []
 
     // MARK: - Outlets
