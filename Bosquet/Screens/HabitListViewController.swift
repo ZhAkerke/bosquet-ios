@@ -69,13 +69,9 @@ final class HabitListViewController: UIViewController {
     }
 
     private func showError(_ message: String) {
-        let alert = UIAlertController(title: "Couldn't load books",
-                                      message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Retry", style: .default) { [weak self] _ in
+        showRetryAlert(title: "Couldn't load books", message: message) { [weak self] in
             self?.loadBooks()
-        })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        present(alert, animated: true)
+        }
     }
 
     // MARK: - Navigation
