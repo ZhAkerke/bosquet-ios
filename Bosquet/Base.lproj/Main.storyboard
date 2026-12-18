@@ -289,12 +289,130 @@
                     <view key="view" contentMode="scaleToFill" id="YUo-TU-tae">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nyv-0t-8W1">
+                                <rect key="frame" x="20" y="113" width="353" height="656"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="ts7-mk-GCT">
+                                        <rect key="frame" x="0.0" y="16" width="353" height="620"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="vNL-FO-UeN">
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="220"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="220" id="DiX-c1-Kvz"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8Li-t7-sHu">
+                                                <rect key="frame" x="0.0" y="236" width="353" height="173"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Author" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KwG-rE-O98">
+                                                <rect key="frame" x="0.0" y="425" width="353" height="19.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <color key="textColor" name="Mint"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="10 min/day · +10 XP/day · +50 XP bonus on day 30" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="A77-yC-U2P">
+                                                <rect key="frame" x="0.0" y="460.33333333333337" width="353" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                                <color key="textColor" name="Gold"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="description" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hIO-be-IWu">
+                                                <rect key="frame" x="0.0" y="493.33333333333337" width="353" height="19.333333333333371"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="status" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gAz-1I-sVZ">
+                                                <rect key="frame" x="0.0" y="528.66666666666663" width="353" height="19.333333333333371"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                <color key="textColor" name="Gold"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="xvU-i1-k2t">
+                                                <rect key="frame" x="0.0" y="564" width="353" height="56"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4u8-OZ-qiy">
+                                                        <rect key="frame" x="0.0" y="0.0" width="170.66666666666666" height="56"/>
+                                                        <color key="backgroundColor" name="Mint"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" title="READ">
+                                                            <color key="titleColor" name="Forest"/>
+                                                        </state>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="20"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="readTapped:" destination="BBb-8H-crp" eventType="touchUpInside" id="6LW-Gx-ZVa"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="T3e-oJ-z3r">
+                                                        <rect key="frame" x="182.66666666666663" y="0.0" width="170.33333333333337" height="56"/>
+                                                        <color key="backgroundColor" name="Sage"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" title="START HABIT">
+                                                            <color key="titleColor" name="Forest"/>
+                                                        </state>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="20"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="primaryTapped:" destination="BBb-8H-crp" eventType="touchUpInside" id="AvE-1Y-hGb"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="56" id="qhG-Uf-v0H"/>
+                                                </constraints>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="qFs-qV-Xvz" firstAttribute="trailing" secondItem="ts7-mk-GCT" secondAttribute="trailing" id="11c-ZC-JN9"/>
+                                    <constraint firstAttribute="bottom" secondItem="ts7-mk-GCT" secondAttribute="bottom" constant="508" id="2FD-pZ-eJe"/>
+                                    <constraint firstAttribute="trailing" secondItem="ts7-mk-GCT" secondAttribute="trailing" constant="113" id="5Og-SR-6rg"/>
+                                    <constraint firstItem="qFs-qV-Xvz" firstAttribute="bottom" secondItem="ts7-mk-GCT" secondAttribute="bottom" constant="20" id="UBG-bb-A8O"/>
+                                    <constraint firstItem="ts7-mk-GCT" firstAttribute="leading" secondItem="nyv-0t-8W1" secondAttribute="leading" id="YSp-Zo-zyg"/>
+                                    <constraint firstItem="ts7-mk-GCT" firstAttribute="width" secondItem="nyv-0t-8W1" secondAttribute="width" id="dWd-CA-tJ9"/>
+                                    <constraint firstItem="ts7-mk-GCT" firstAttribute="top" secondItem="nyv-0t-8W1" secondAttribute="top" constant="16" id="pgu-XF-c50"/>
+                                    <constraint firstItem="ts7-mk-GCT" firstAttribute="leading" secondItem="qFs-qV-Xvz" secondAttribute="leading" id="qPv-7d-dff"/>
+                                    <constraint firstItem="ts7-mk-GCT" firstAttribute="top" secondItem="nyv-0t-8W1" secondAttribute="top" constant="16" id="xMS-Tj-4C3"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="W5D-4U-yc2"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="qFs-qV-Xvz"/>
+                            </scrollView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="c3k-Iv-sKs"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" name="Forest"/>
+                        <constraints>
+                            <constraint firstItem="nyv-0t-8W1" firstAttribute="leading" secondItem="c3k-Iv-sKs" secondAttribute="leading" constant="20" id="2Y0-gH-w3d"/>
+                            <constraint firstItem="c3k-Iv-sKs" firstAttribute="bottom" secondItem="nyv-0t-8W1" secondAttribute="bottom" id="BSi-Rq-wCT"/>
+                            <constraint firstItem="c3k-Iv-sKs" firstAttribute="trailing" secondItem="nyv-0t-8W1" secondAttribute="trailing" constant="20" id="GhD-wA-sB4"/>
+                            <constraint firstItem="nyv-0t-8W1" firstAttribute="top" secondItem="c3k-Iv-sKs" secondAttribute="top" id="hg0-YR-V1f"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="Dui-0a-B7m"/>
                     <connections>
-                        <segue destination="FBO-QA-SdA" kind="show" id="xKc-7D-41b"/>
+                        <outlet property="authorLabel" destination="KwG-rE-O98" id="ivQ-P4-oDi"/>
+                        <outlet property="coverImageView" destination="vNL-FO-UeN" id="Ukd-dG-KqD"/>
+                        <outlet property="descriptionLabel" destination="hIO-be-IWu" id="asf-9v-vWM"/>
+                        <outlet property="primaryButton" destination="T3e-oJ-z3r" id="NsV-gE-lms"/>
+                        <outlet property="readButton" destination="4u8-OZ-qiy" id="Yl1-Hn-2DP"/>
+                        <outlet property="statusLabel" destination="gAz-1I-sVZ" id="wmk-Iq-bLe"/>
+                        <outlet property="titleLabel" destination="8Li-t7-sHu" id="TeC-Yy-8U8"/>
+                        <segue destination="FBO-QA-SdA" kind="show" identifier="showSetup" id="xKc-7D-41b"/>
                         <segue destination="dzp-Y7-t9a" kind="show" id="nKV-ZU-ahb"/>
                         <segue destination="imr-T4-Jkj" kind="show" id="D0C-z5-qOb"/>
                     </connections>
@@ -310,10 +428,117 @@
                     <view key="view" contentMode="scaleToFill" id="dJs-wO-6UE">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Tqp-WL-8L6">
+                                <rect key="frame" x="20" y="129" width="353" height="359"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Habit name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohQ-DT-lcC">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                        <color key="textColor" name="Forest"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Habit name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ZS7-SC-IEl">
+                                        <rect key="frame" x="0.0" y="30" width="353" height="44"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="vh7-uF-rRe"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Duration: 30 days" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ydv-TE-kgQ">
+                                        <rect key="frame" x="0.0" y="86" width="353" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                        <color key="textColor" name="Forest"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Time of day" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t8I-jD-soK">
+                                        <rect key="frame" x="0.0" y="116" width="353" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                        <color key="textColor" name="Forest"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="tqQ-bF-N8Y">
+                                        <rect key="frame" x="0.0" y="146" width="353" height="32"/>
+                                        <segments>
+                                            <segment title="Morning"/>
+                                            <segment title="Afternoon"/>
+                                            <segment title="Evening"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="4CA-lb-SQC">
+                                        <rect key="frame" x="0.0" y="189" width="353" height="28"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Daily reminder" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="759-Oa-H0e">
+                                                <rect key="frame" x="0.0" y="4" width="292" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="iQN-Z3-F3V">
+                                                <rect key="frame" x="292" y="0.0" width="63" height="28"/>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Why does this matter to you?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2zD-Or-fzY">
+                                        <rect key="frame" x="0.0" y="229" width="353" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                        <color key="textColor" name="Forest"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="w9q-jM-scS">
+                                        <rect key="frame" x="0.0" y="259" width="353" height="100"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="100" id="v6j-ZN-iFf"/>
+                                        </constraints>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                    </textView>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j4x-OD-YXP">
+                                <rect key="frame" x="20" y="693" width="353" height="56"/>
+                                <color key="backgroundColor" name="Sage"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="oZk-HV-7Hv"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="CONFIRM">
+                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="15"/>
+                                    <color key="baseForegroundColor" name="Forest"/>
+                                </buttonConfiguration>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="20"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="confirmTapped:" destination="FBO-QA-SdA" eventType="touchUpInside" id="g1W-z4-rET"/>
+                                </connections>
+                            </button>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="COe-Hk-JfR"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" name="Mint"/>
+                        <constraints>
+                            <constraint firstItem="COe-Hk-JfR" firstAttribute="bottom" secondItem="j4x-OD-YXP" secondAttribute="bottom" constant="20" id="LcA-gE-60h"/>
+                            <constraint firstItem="j4x-OD-YXP" firstAttribute="leading" secondItem="COe-Hk-JfR" secondAttribute="leading" constant="20" id="WJF-Ix-rPS"/>
+                            <constraint firstItem="Tqp-WL-8L6" firstAttribute="top" secondItem="COe-Hk-JfR" secondAttribute="top" constant="16" id="YJK-FM-hmT"/>
+                            <constraint firstItem="COe-Hk-JfR" firstAttribute="trailing" secondItem="Tqp-WL-8L6" secondAttribute="trailing" constant="20" id="j7k-J1-Nss"/>
+                            <constraint firstItem="COe-Hk-JfR" firstAttribute="trailing" secondItem="j4x-OD-YXP" secondAttribute="trailing" constant="20" id="n6z-GJ-Fys"/>
+                            <constraint firstItem="Tqp-WL-8L6" firstAttribute="leading" secondItem="COe-Hk-JfR" secondAttribute="leading" constant="20" id="nij-RK-liC"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="SYJ-Xy-cZa"/>
+                    <connections>
+                        <outlet property="nameField" destination="ZS7-SC-IEl" id="VNQ-ay-1tW"/>
+                        <outlet property="noteTextView" destination="w9q-jM-scS" id="C6i-lc-rht"/>
+                        <outlet property="reminderSwitch" destination="iQN-Z3-F3V" id="l1Q-hC-CYj"/>
+                        <outlet property="timeOfDayControl" destination="tqQ-bF-N8Y" id="dIm-E7-lDG"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="0mT-gQ-NWq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -361,9 +586,18 @@
         <namedColor name="Forest">
             <color red="0.047058823529411764" green="0.23137254901960785" blue="0.1803921568627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <namedColor name="Gold">
+            <color red="1" green="0.72941176470588232" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="Mint">
             <color red="0.94117647058823528" green="0.98431372549019602" blue="0.95686274509803926" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <namedColor name="Sage">
+            <color red="0.42745098039215684" green="0.59215686274509804" blue="0.45098039215686275" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
