@@ -69,15 +69,35 @@ final class HabitDetailViewController: UIViewController {
     }
 
     @IBAction private func readTapped(_ sender: UIButton) {
-        
+        performSegue(withIdentifier: "showReader", sender: nil)
     }
 
+    // MARK: - Reading progress
+    private func saveReadingPage(_ page: Int) {
+        guard var habit = habit else { return }   
+        habit.lastPage = page
+        self.habit = habit
+        store.save(habit)
+    }
+    
     // MARK: - Navigation
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        guard segue.identifier == "showSetup",
-              let setupVC = segue.destination as? SetupHabitViewController else { return }
-        setupVC.book = book
-        setupVC.delegate = self
+        switch segue.identifier {
+        case "showSetup":
+            guard let setupVC = segue.destination as? SetupHabitViewController else { return }
+            setupVC.book = book
+            setupVC.delegate = self
+        case "showReader":
+            guard let readerVC = segue.destination as? ReaderViewController else { return }
+            readerVC.bookTitle = book?.title ?? ""
+            readerVC.textURL = book?.textURL
+            readerVC.startPage = habit?.lastPage ?? 0
+            readerVC.onPageChange = { [weak self] page in
+                self?.saveReadingPage(page)
+            }
+        default:
+            break
+        }
     }
 }
 
